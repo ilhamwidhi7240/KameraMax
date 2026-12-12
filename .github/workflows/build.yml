@@ -1,0 +1,58 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Terapkan update zip (kalau ada)
+        shell: bash
+        run: |
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -gt 0 ]; then
+            echo "Memakai ${zips[0]}"
+            rm -rf /tmp/upd && mkdir /tmp/upd
+            unzip -q "${zips[0]}" -d /tmp/upd
+            rm -rf /tmp/upd/__MACOSX
+            SRC=/tmp/upd
+            if [ "$(ls -A /tmp/upd | wc -l)" = "1" ] && [ -d "/tmp/upd/$(ls -A /tmp/upd)" ]; then
+              SRC="/tmp/upd/$(ls -A /tmp/upd)"
+            fi
+            rsync -a --exclude='.git' --exclude='.github/workflows' "$SRC"/ ./
+            git rm -q -f -- "${zips[@]}"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Terapkan update dari zip"
+            git push
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk KameraMax.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KameraMax-apk
+          path: KameraMax.apk
