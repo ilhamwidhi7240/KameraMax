@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="accent">#FFFFC107</color>
+    <color name="rec_red">#FFFF3B30</color>
+    <color name="panel">#99000000</color>
+    <color name="ic_bg">#FF0B1D3A</color>
+</resources>
