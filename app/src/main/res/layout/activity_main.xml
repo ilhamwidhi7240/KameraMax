@@ -4,12 +4,11 @@
     android:layout_height="match_parent"
     android:background="@color/black">
 
-    <!-- Area preview (tinggi diatur lewat kode: 4:3 foto, 16:9 video) -->
+    <!-- Preview (tinggi diatur lewat kode: 4:3 foto, 16:9 video) -->
     <FrameLayout
         android:id="@+id/previewContainer"
         android:layout_width="match_parent"
         android:layout_height="400dp"
-        android:layout_marginTop="56dp"
         android:background="@color/black">
 
         <androidx.camera.view.PreviewView
@@ -35,28 +34,30 @@
             android:id="@+id/zoomLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="12dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="14dp"
             android:background="@drawable/chip_bg"
-            android:paddingStart="12dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="4dp"
+            android:paddingStart="14dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="5dp"
             android:text="1.0x"
             android:textColor="@color/white"
-            android:textSize="13sp" />
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/recTimer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|start"
-            android:layout_margin="12dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="68dp"
             android:background="@drawable/chip_bg"
-            android:paddingStart="12dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="4dp"
+            android:paddingStart="14dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="5dp"
             android:text="● 00:00"
             android:textColor="@color/rec_red"
             android:textSize="14sp"
@@ -75,11 +76,15 @@
             android:visibility="gone" />
     </FrameLayout>
 
-    <!-- Bar atas -->
+    <!-- Bar atas: kaca melayang, ikon saja -->
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="46dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/glass_pill"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -91,9 +96,10 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="⚡ OFF"
+            android:text="⚡"
             android:textColor="@color/white"
-            android:textSize="12sp" />
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/btnTimer"
@@ -103,9 +109,10 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="⏱ OFF"
+            android:text="⏱"
             android:textColor="@color/white"
-            android:textSize="12sp" />
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/btnGrid"
@@ -115,42 +122,97 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="▦ OFF"
+            android:text="▦"
             android:textColor="@color/white"
-            android:textSize="12sp" />
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/btnExt"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1.2"
+            android:layout_weight="1"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="✨ NORMAL"
+            android:text="✨"
             android:textColor="@color/white"
-            android:textSize="12sp" />
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/btnOpt"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1.1"
+            android:layout_weight="1"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="MP: MAX"
+            android:text="MAX"
             android:textColor="@color/white"
-            android:textSize="12sp" />
+            android:textSize="13sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Panel bawah -->
+    <!-- Alat di sisi kanan: kaca vertikal -->
     <LinearLayout
+        android:id="@+id/toolsBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|top"
+        android:layout_marginTop="76dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/glass_pill"
+        android:orientation="vertical"
+        android:padding="4dp">
+
+        <TextView
+            android:id="@+id/btnToolZoom"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:clickable="true"
+            android:contentDescription="Zoom halus"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="🔍"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/btnToolPro"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:clickable="true"
+            android:contentDescription="Mode Pro"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="🎚"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/btnToolFilter"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:clickable="true"
+            android:contentDescription="Filter dan LUT"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="🎨"
+            android:textSize="18sp" />
+    </LinearLayout>
+
+    <!-- Dock bawah: kaca melayang -->
+    <LinearLayout
+        android:id="@+id/dock"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="@color/panel"
-        android:orientation="vertical">
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/glass_dock"
+        android:orientation="vertical"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
 
         <!-- Kompensasi eksposur -->
         <LinearLayout
@@ -159,16 +221,15 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="20dp"
-            android:paddingTop="8dp"
-            android:paddingEnd="20dp">
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="☀"
                 android:textColor="@color/accent"
-                android:textSize="18sp" />
+                android:textSize="16sp" />
 
             <SeekBar
                 android:id="@+id/exposureSeek"
@@ -183,9 +244,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="16dp"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
             android:visibility="gone">
 
             <LinearLayout
@@ -195,11 +255,10 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="64dp"
+                    android:layout_width="30dp"
                     android:layout_height="wrap_content"
-                    android:text="TARGET"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:text="🎯"
+                    android:textSize="14sp" />
 
                 <SeekBar
                     android:id="@+id/zoomTargetSeek"
@@ -211,12 +270,13 @@
 
                 <TextView
                     android:id="@+id/zoomTargetValue"
-                    android:layout_width="56dp"
+                    android:layout_width="52dp"
                     android:layout_height="wrap_content"
                     android:gravity="end"
                     android:text="3.0x"
                     android:textColor="@color/accent"
-                    android:textSize="12sp" />
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
@@ -226,11 +286,10 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="64dp"
+                    android:layout_width="30dp"
                     android:layout_height="wrap_content"
-                    android:text="DURASI"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:text="⏳"
+                    android:textSize="14sp" />
 
                 <SeekBar
                     android:id="@+id/zoomDurSeek"
@@ -242,58 +301,66 @@
 
                 <TextView
                     android:id="@+id/zoomDurValue"
-                    android:layout_width="56dp"
+                    android:layout_width="52dp"
                     android:layout_height="wrap_content"
                     android:gravity="end"
                     android:text="5s"
                     android:textColor="@color/accent"
-                    android:textSize="12sp" />
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingTop="4dp">
 
                 <TextView
                     android:id="@+id/btnCurve"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_margin="3dp"
                     android:layout_weight="1.2"
+                    android:background="@drawable/glass_btn"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
-                    android:padding="10dp"
+                    android:padding="9dp"
                     android:text="KURVA: HALUS"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/btnZoomGo"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_margin="3dp"
                     android:layout_weight="1"
+                    android:background="@drawable/glass_btn"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
-                    android:padding="10dp"
+                    android:padding="9dp"
                     android:text="▶ MULAI"
                     android:textColor="@color/accent"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/btnZoomBack"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_margin="3dp"
                     android:layout_weight="1"
+                    android:background="@drawable/glass_btn"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
-                    android:padding="10dp"
+                    android:padding="9dp"
                     android:text="↺ RESET"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -303,9 +370,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="16dp"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
             android:visibility="gone">
 
             <LinearLayout
@@ -315,11 +381,12 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="56dp"
+                    android:layout_width="44dp"
                     android:layout_height="wrap_content"
                     android:text="ISO"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <SeekBar
                     android:id="@+id/isoSeek"
@@ -331,12 +398,13 @@
 
                 <TextView
                     android:id="@+id/isoLabel"
-                    android:layout_width="72dp"
+                    android:layout_width="64dp"
                     android:layout_height="wrap_content"
                     android:gravity="end"
                     android:text="ISO 400"
                     android:textColor="@color/accent"
-                    android:textSize="12sp" />
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
@@ -346,11 +414,12 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="56dp"
+                    android:layout_width="44dp"
                     android:layout_height="wrap_content"
                     android:text="RANA"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <SeekBar
                     android:id="@+id/shutterSeek"
@@ -362,12 +431,13 @@
 
                 <TextView
                     android:id="@+id/shutterLabel"
-                    android:layout_width="72dp"
+                    android:layout_width="64dp"
                     android:layout_height="wrap_content"
                     android:gravity="end"
                     android:text="1/60"
                     android:textColor="@color/accent"
-                    android:textSize="12sp" />
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
@@ -377,11 +447,12 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="56dp"
+                    android:layout_width="44dp"
                     android:layout_height="wrap_content"
                     android:text="FOKUS"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <SeekBar
                     android:id="@+id/focusSeek"
@@ -393,24 +464,28 @@
 
                 <TextView
                     android:id="@+id/focusLabel"
-                    android:layout_width="72dp"
+                    android:layout_width="64dp"
                     android:layout_height="wrap_content"
                     android:gravity="end"
                     android:text="∞"
                     android:textColor="@color/accent"
-                    android:textSize="12sp" />
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingTop="4dp">
 
                 <TextView
                     android:id="@+id/btnProExp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_margin="3dp"
                     android:layout_weight="1"
+                    android:background="@drawable/glass_btn"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
@@ -423,7 +498,9 @@
                     android:id="@+id/btnProFocus"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_margin="3dp"
                     android:layout_weight="1"
+                    android:background="@drawable/glass_btn"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
@@ -436,7 +513,9 @@
                     android:id="@+id/btnProWb"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_margin="3dp"
                     android:layout_weight="1"
+                    android:background="@drawable/glass_btn"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
@@ -449,7 +528,9 @@
                     android:id="@+id/btnProProfile"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_margin="3dp"
                     android:layout_weight="1.2"
+                    android:background="@drawable/glass_btn"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
@@ -465,6 +546,8 @@
             android:id="@+id/filterScroll"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
             android:scrollbars="none"
             android:visibility="gone">
 
@@ -472,115 +555,79 @@
                 android:id="@+id/filterList"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp" />
+                android:orientation="horizontal" />
         </HorizontalScrollView>
 
-        <!-- Baris alat -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/btnToolZoom"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:padding="10dp"
-                android:text="🔍 ZOOM"
-                android:textColor="@color/white"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/btnToolPro"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:padding="10dp"
-                android:text="🎚 PRO"
-                android:textColor="@color/white"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/btnToolFilter"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:padding="10dp"
-                android:text="🎨 FILTER"
-                android:textColor="@color/white"
-                android:textSize="12sp" />
-        </LinearLayout>
-
+        <!-- Pilihan mode: kapsul kaca -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingTop="4dp">
 
-            <TextView
-                android:id="@+id/modePhoto"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:clickable="true"
-                android:focusable="true"
-                android:padding="10dp"
-                android:text="FOTO"
-                android:textColor="@color/accent"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:background="@drawable/glass_btn"
+                android:orientation="horizontal"
+                android:padding="3dp">
 
-            <TextView
-                android:id="@+id/modeVideo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:clickable="true"
-                android:focusable="true"
-                android:padding="10dp"
-                android:text="VIDEO"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/modePhoto"
+                    android:layout_width="84dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/glass_active"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="FOTO"
+                    android:textColor="@color/white"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/modeVideo"
+                    android:layout_width="84dp"
+                    android:layout_height="38dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="VIDEO"
+                    android:textColor="@color/white"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
 
+        <!-- Baris rana -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingBottom="24dp">
+            android:orientation="horizontal">
 
             <FrameLayout
                 android:layout_width="0dp"
-                android:layout_height="84dp"
+                android:layout_height="92dp"
                 android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/thumb"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:layout_gravity="center"
                     android:background="@drawable/thumb_bg"
                     android:clickable="true"
                     android:clipToOutline="true"
                     android:contentDescription="Galeri"
                     android:focusable="true"
+                    android:padding="2dp"
                     android:scaleType="centerCrop" />
             </FrameLayout>
 
             <FrameLayout
                 android:layout_width="0dp"
-                android:layout_height="84dp"
+                android:layout_height="92dp"
                 android:layout_weight="1">
 
                 <View
@@ -596,20 +643,21 @@
 
             <FrameLayout
                 android:layout_width="0dp"
-                android:layout_height="84dp"
+                android:layout_height="92dp"
                 android:layout_weight="1">
 
                 <TextView
                     android:id="@+id/btnSwitch"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:layout_gravity="center"
+                    android:background="@drawable/glass_round"
                     android:clickable="true"
                     android:contentDescription="Ganti kamera"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="🔄"
-                    android:textSize="26sp" />
+                    android:textSize="22sp" />
             </FrameLayout>
         </LinearLayout>
     </LinearLayout>

@@ -345,10 +345,9 @@ class MainActivity : AppCompatActivity() {
         b.zoomPanel.visibility = if (activePanel == 1) View.VISIBLE else View.GONE
         b.proPanel.visibility = if (activePanel == 2) View.VISIBLE else View.GONE
         b.filterScroll.visibility = if (activePanel == 3) View.VISIBLE else View.GONE
-        val on = ContextCompat.getColor(this, R.color.accent)
-        b.btnToolZoom.setTextColor(if (activePanel == 1) on else Color.WHITE)
-        b.btnToolPro.setTextColor(if (activePanel == 2) on else Color.WHITE)
-        b.btnToolFilter.setTextColor(if (activePanel == 3) on else Color.WHITE)
+        b.btnToolZoom.setBackgroundResource(if (activePanel == 1) R.drawable.glass_active else 0)
+        b.btnToolPro.setBackgroundResource(if (activePanel == 2) R.drawable.glass_active else 0)
+        b.btnToolFilter.setBackgroundResource(if (activePanel == 3) R.drawable.glass_active else 0)
         if (activePanel == 3 && videoMode) {
             toast("Filter dan LUT baru berlaku untuk foto (video menyusul)")
         }
@@ -498,8 +497,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun applyFlash() {
-        val labels = arrayOf("⚡ OFF", "⚡ AUTO", "⚡ ON")
+        val labels = arrayOf("⚡", "⚡A", "⚡")
         b.btnFlash.text = labels[flashMode]
+        b.btnFlash.alpha = if (flashMode == 0) 0.55f else 1f
+        b.btnFlash.setTextColor(
+            if (flashMode == 0) Color.WHITE else ContextCompat.getColor(this, R.color.accent)
+        )
         if (videoMode) {
             camera?.cameraControl?.enableTorch(flashMode == 2)
         } else {
@@ -722,7 +725,8 @@ class MainActivity : AppCompatActivity() {
             tv.text = n
             tv.textSize = 13f
             tv.setTextColor(if (i == currentLook) on else Color.WHITE)
-            tv.setPadding(dp(14), dp(10), dp(14), dp(10))
+            tv.setPadding(dp(14), dp(9), dp(14), dp(9))
+            tv.setBackgroundResource(if (i == currentLook) R.drawable.glass_active else 0)
             tv.setOnClickListener { onFilterChip(i) }
             if (i == customIdx) {
                 tv.setOnLongClickListener {
@@ -796,27 +800,36 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateTopLabels() {
-        b.btnTimer.text = "⏱ " + if (timerSec == 0) "OFF" else "${timerSec}s"
-        b.btnGrid.text = "▦ " + if (gridOn) "ON" else "OFF"
-        val extName = when (availableExt.getOrNull(extIndex)) {
-            ExtensionMode.HDR -> "✨ HDR"
-            ExtensionMode.NIGHT -> "🌙 MALAM"
-            ExtensionMode.FACE_RETOUCH -> "🙂 WAJAH"
-            ExtensionMode.BOKEH -> "🌀 POTRET"
-            else -> "✨ NORMAL"
+        val accent = ContextCompat.getColor(this, R.color.accent)
+        b.btnTimer.text = if (timerSec == 0) "⏱" else "⏱${timerSec}"
+        b.btnTimer.alpha = if (timerSec == 0) 0.55f else 1f
+        b.btnTimer.setTextColor(if (timerSec == 0) Color.WHITE else accent)
+        b.btnGrid.alpha = if (gridOn) 1f else 0.55f
+        b.btnGrid.setTextColor(if (gridOn) accent else Color.WHITE)
+        val ext = availableExt.getOrNull(extIndex)
+        b.btnExt.text = when (ext) {
+            ExtensionMode.HDR -> "HDR"
+            ExtensionMode.NIGHT -> "🌙"
+            ExtensionMode.FACE_RETOUCH -> "🙂"
+            ExtensionMode.BOKEH -> "🌀"
+            else -> "✨"
         }
-        b.btnExt.text = extName
+        val extOn = ext != null && ext != ExtensionMode.NONE
+        b.btnExt.alpha = if (extOn) 1f else 0.55f
+        b.btnExt.setTextColor(if (extOn) accent else Color.WHITE)
         b.btnOpt.text = if (videoMode) {
-            "🎞 " + (videoQualities.getOrNull(qIndex)?.let { qLabel(it) } ?: "AUTO")
+            videoQualities.getOrNull(qIndex)?.let { qLabel(it) } ?: "AUTO"
         } else {
-            if (maxRes) "MP: MAX" else "MP: STD"
+            if (maxRes) "MAX" else "STD"
         }
     }
 
     private fun updateModeUi() {
         val on = ContextCompat.getColor(this, R.color.accent)
-        b.modePhoto.setTextColor(if (!videoMode) on else Color.WHITE)
-        b.modeVideo.setTextColor(if (videoMode) on else Color.WHITE)
+        b.modePhoto.setBackgroundResource(if (!videoMode) R.drawable.glass_active else 0)
+        b.modeVideo.setBackgroundResource(if (videoMode) R.drawable.glass_active else 0)
+        b.modePhoto.alpha = if (!videoMode) 1f else 0.6f
+        b.modeVideo.alpha = if (videoMode) 1f else 0.6f
         b.btnExt.visibility =
             if (!videoMode && availableExt.size > 1) View.VISIBLE else View.INVISIBLE
         if (recording == null) {
@@ -834,10 +847,13 @@ class MainActivity : AppCompatActivity() {
             if (on) R.drawable.shutter_rec
             else if (videoMode) R.drawable.shutter_video else R.drawable.shutter_photo
         )
-        val a = if (on) 0.3f else 1f
-        b.btnSwitch.alpha = a
-        b.modePhoto.alpha = a
-        b.modeVideo.alpha = a
+        b.btnSwitch.alpha = if (on) 0.3f else 1f
+        if (on) {
+            b.modePhoto.alpha = 0.3f
+            b.modeVideo.alpha = 0.3f
+        } else {
+            updateModeUi()
+        }
     }
 
     // ---------------------------------------------------------------- capture
